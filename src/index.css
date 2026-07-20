@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@theme {
+  --color-netflix-bg: #0B0B0B;
+  --color-netflix-surface: #141414;
+  --color-netflix-card: #1C1C1C;
+  --color-netflix-primary: #E50914;
+  --color-netflix-accent: #FF3D47;
+  --color-netflix-text: #FFFFFF;
+  --color-netflix-text-secondary: #A8A8A8;
+  --color-netflix-border: rgba(255, 255, 255, 0.08);
+
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --shadow-glow: 0 0 20px rgba(229, 9, 20, 0.45);
+  --shadow-glow-accent: 0 0 20px rgba(255, 61, 71, 0.45);
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+  --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  
+  --animate-carousel-left: slide-left 0.3s ease-out;
+  --animate-carousel-right: slide-right 0.3s ease-out;
+}
+
+/* Glassmorphism custom components */
+.glass {
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-nav {
+  background: rgba(11, 11, 11, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-card {
+  background: rgba(28, 28, 28, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1C1C1C;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #E50914;
+}
+
+/* Base resets */
+@layer base {
+  body {
+    background-color: #0B0B0B;
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+  }
+}
+
+/* Custom utility for cinematic vertical and horizontal overlays */
+.gradient-overlay-v {
+  background: linear-gradient(to top, #0B0B0B 0%, rgba(11, 11, 11, 0.8) 20%, rgba(11, 11, 11, 0) 100%);
+}
+
+.gradient-overlay-h {
+  background: linear-gradient(to right, #0B0B0B 0%, rgba(11, 11, 11, 0.7) 40%, rgba(11, 11, 11, 0) 100%);
+}
+
+.gradient-hero-v {
+  background: linear-gradient(to top, #0B0B0B 0%, rgba(11, 11, 11, 0.5) 30%, rgba(11, 11, 11, 0.2) 70%, rgba(11, 11, 11, 0.8) 100%);
+}
+
+/* Custom styles for Swiper pagination & navigation override */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #E50914 !important;
+  transform: scale(0.6);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  color: #FF3D47 !important;
+  transform: scale(0.8);
+}
+
+.swiper-pagination-bullet-active {
+  background: #E50914 !important;
+}
+
+.swiper-pagination-bullet {
+  background: #FFFFFF;
+}
+
+/* Button hover shine reflection */
+@keyframes shine-sweep {
+  0% { left: -150%; }
+  50% { left: -150%; }
+  100% { left: 150%; }
+}
+.animate-shine {
+  animation: shine-sweep 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Netflix Custom branding styles */
+.netflix-logo-splash {
+  display: grid;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 50;
+  background-color: #000000;
+}
+
+.netflix-logo-splash svg {
+  margin: auto;
+  width: 45%;
+  max-width: 500px;
+  height: auto;
+  filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.85));
+}
+
+.posters canvas {
+  margin: auto;
+  width: 100% !important;
+  height: auto !important;
+}
